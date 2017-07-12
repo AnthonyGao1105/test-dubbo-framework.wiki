@@ -1,4 +1,5 @@
-Welcome to the test-dubbo-framework wiki!
+# Welcome to the test-dubbo-framework wiki!
+
 引用framework后，用户创建dubbo接口测试用例就可以规范化模块化
 所有的测试类都继承于BaseTest，同时在Resources下添加applicationContext 配置文件，主要配置dubbo服务的一些信息比如：
 ${dubbo.application.name}
@@ -8,7 +9,7 @@ ${dubbo.protocol.port}
 ${dubbo.protocol.name}
 <dubbo:reference id="userService" interface="com.anthony.user.api.UserService"   />
 
-测试项目采用三层架构模型：
+## ### 测试项目采用三层架构模型：
 model，dao，testcase
 所有的模块dao都继承于BaseDao
 package com.anthony.dubbo.test.dao;
@@ -86,7 +87,7 @@ public class UserDao extends BaseDao{
 	}
 
 	public int countOfUsers(String phone) {
-			int result =Integer.parseInt(String.valueOf(query("com.sdxd.models.UserMapper.countUsersByPhone", phone)));
+			int result =Integer.parseInt(String.valueOf(query("com.anthony.models.UserMapper.countUsersByPhone", phone)));
 			return result;
 	}
 
