@@ -2,6 +2,7 @@
 
 引用framework后，用户创建dubbo接口测试用例就可以规范化模块化
 所有的测试类都继承于BaseTest，同时在Resources下添加applicationContext 配置文件，主要配置dubbo服务的一些信息比如：
+
 ${dubbo.application.name}
 ${dubbo.registry.address}
 ${dubbo.consumer.timeout}
@@ -9,9 +10,10 @@ ${dubbo.protocol.port}
 ${dubbo.protocol.name}
 <dubbo:reference id="userService" interface="com.anthony.user.api.UserService"   />
 
-## ### 测试项目采用三层架构模型：
+### 测试项目采用三层架构模型：
 model，dao，testcase
 所有的模块dao都继承于BaseDao
+
 package com.anthony.dubbo.test.dao;
 
 import com.mysql.jdbc.CallableStatement;
@@ -29,6 +31,7 @@ import java.util.List;
  * @date Jul 11, 2017
  * @updateTime 1:31:43 PM
  */
+
 public class UserDao extends BaseDao{
 
 	public void userDao() {
@@ -105,6 +108,7 @@ package com.anthony.test.model;
  * @date Jul 12, 2017
  * @updateTime 4:38:24 PM
  */
+
 public class UserModel {
 	private int id;
 	private String userName;
@@ -181,6 +185,7 @@ public class UserModel {
 }
 
 然后在Resources下的application配置文件中定义所有数据库的操作实体
+
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
