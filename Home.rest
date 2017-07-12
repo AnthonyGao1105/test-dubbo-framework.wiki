@@ -184,7 +184,39 @@ public class UserModel {
 	}
 }
 
-然后在Resources下的application配置文件中定义所有数据库的操作实体
+然后在Resources下的Configuration配置文件中定义所有数据库的操作实体
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<properties resource="dbConfig.properties">
+	</properties>
+	<typeAliases>
+		<typeAlias alias="User" type="com.anthony.test.model.UserModel" />
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="${driver}" />
+				<property name="url" value="${url}" />
+				<property name="username" value="${username}" />
+				<property name="password" value="${password}" />
+			</dataSource>
+		</environment>
+	</environments>
+	<mappers>
+		<mapper resource="UserMapper.xml" />
+	</mappers>
+</configuration>
+
+dbConfig.properties
+driver=com.mysql.jdbc.Driver
+url=jdbc:mysql://*********:3306/test
+username=test
+password=*******
+
 
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
