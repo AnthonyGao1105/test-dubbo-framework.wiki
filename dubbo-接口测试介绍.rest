@@ -1,4 +1,4 @@
-# Welcome to the test-dubbo-framework wiki!
+# Welcome to anthony's test-dubbo-framework wiki!
 
 引用framework后，用户创建dubbo接口测试用例就可以规范化模块化
 所有的测试类都继承于BaseTest，同时在Resources下添加applicationContext 配置文件，主要配置dubbo服务的一些信息比如：
